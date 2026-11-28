@@ -310,15 +310,6 @@
       gap: 20px;
     }
 
-    /* ANIMAÇÕES OPCIONAIS
-       O conteúdo permanece visível mesmo sem JavaScript. */
-
-    .reveal {
-      opacity: 1;
-      transform: none;
-      transition: opacity .4s ease, transform .4s ease;
-    }
-
     /* LIGHTBOX */
 
     .lightbox {
@@ -427,8 +418,6 @@
         font-size: 12px;
       }
 
-      /* QUATRO FOTOGRAFIAS POR LINHA NO CELULAR */
-
       .gallery-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 17px 7px;
@@ -438,7 +427,6 @@
         padding-top: 6px;
         font-size: 9px;
         line-height: 1.3;
-        letter-spacing: 0;
         overflow-wrap: anywhere;
       }
 
@@ -517,10 +505,11 @@
     <!-- CAPA OFICIAL STREET -->
     <section class="hero-cover" id="inicio">
 
+      <!-- NOME EXATO DA SUA FOTOGRAFIA -->
       <img
         class="hero-cover-image"
-        src="./capa-site.jpg"
-        alt="Capa STREET: grafite com coroa, pessoa caminhando e Catedral de Brasília"
+        src="./Screenshot_2026-11-28-17-26-35-883_com.anthropic.claude-edit.jpg"
+        alt="Capa oficial STREET"
         fetchpriority="high"
       >
 
@@ -756,16 +745,30 @@
         caption.textContent = photo.caption || "Fotografia de rua";
 
         img.addEventListener("error", () => {
-          figure.remove();
-
-          galleryPhotos = galleryPhotos.filter(
-            item => item.name !== photo.name
+          const index = galleryPhotos.findIndex(
+            item => item.name === photo.name
           );
+
+          if (index !== -1) {
+            galleryPhotos.splice(index, 1);
+          }
+
+          figure.remove();
 
           if (!galleryPhotos.length) {
             showGalleryError(
               "Não foi possível carregar as fotografias. Verifique os arquivos da pasta fotos."
             );
+          }
+        });
+
+        figure.addEventListener("click", () => {
+          const index = galleryPhotos.findIndex(
+            item => item.name === photo.name
+          );
+
+          if (index !== -1) {
+            openLightbox(index);
           }
         });
 
@@ -811,18 +814,15 @@
         const photos = normalizePhotos(photoList);
 
         if (!photos.length) {
-          throw new Error("O arquivo não contém uma lista de fotografias válida.");
+          throw new Error(
+            "O arquivo não contém uma lista de fotografias válida."
+          );
         }
 
         renderGallery(photos);
 
       } catch (error) {
         console.error("Erro ao carregar galeria.json:", error);
-
-        /*
-          Se o JSON falhar, tenta mostrar as fotografias padrão.
-          Isso evita deixar a galeria vazia.
-        */
 
         const fallback = normalizePhotos(fallbackPhotos);
 
@@ -843,6 +843,8 @@
     const nextButton = document.getElementById("nextPhoto");
 
     let currentPhotoIndex = 0;
+    let touchStartX = 0;
+    let touchEndX = 0;
 
     function showPhoto(index) {
       if (!galleryPhotos.length) return;
@@ -884,23 +886,25 @@
       showPhoto(currentPhotoIndex - 1);
     }
 
-    galleryGrid.addEventListener("click", event => {
-      const image = event.target.closest("img");
-
-      if (!image) return;
-
-      const figure = image.closest(".gallery-item");
-      const index = Array.from(galleryGrid.children).indexOf(figure);
-
-      if (index >= 0) {
-        openLightbox(index);
-      }
-    });
-
     closeButton.addEventListener("click", closeLightbox);
     nextButton.addEventListener("click", nextPhoto);
     prevButton.addEventListener("click", previousPhoto);
 
+    /* FECHAR AO CLICAR FORA DA FOTO */
+
     lightbox.addEventListener("click", event => {
       if (event.target === lightbox) {
- 
+        closeLightbox();
+      }
+    });
+
+    /* TECLADO */
+
+    document.addEventListener("keydown", event => {
+      if (!lightbox.classList.contains("open")) return;
+
+      if (event.key === "Escape") {
+        closeLightbox();
+      }
+
+      if (event.
