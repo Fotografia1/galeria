@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#e9e2d6">
+  <meta name="theme-color" content="#eee8dc">
   <meta name="description" content="STREET — Fotografia de rua. Cada instante, uma história.">
   <title>STREET — Fotografia de Rua</title>
 
@@ -12,7 +12,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-M5HM1J7N88"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -24,7 +23,6 @@
   <style>
     :root {
       --paper: #eee8dc;
-      --paper-light: #f5f0e7;
       --ink: #211f1b;
       --muted: #70695f;
       --line: #cfc5b6;
@@ -39,12 +37,12 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 30px;
+      scroll-padding-top: 25px;
     }
 
     body {
       margin: 0;
-      background-color: var(--paper);
+      background: var(--paper);
       color: var(--ink);
       font-family: var(--sans);
     }
@@ -55,9 +53,8 @@
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      opacity: .13;
-      background-image:
-        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
+      opacity: .10;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
     }
 
     a {
@@ -69,26 +66,19 @@
       font: inherit;
     }
 
-    img {
-      max-width: 100%;
-    }
-
     .wrap {
       width: min(1380px, 94%);
       margin-inline: auto;
     }
 
-    /* =================================
-       CAPA OFICIAL STREET
-    ================================= */
+    /* CAPA STREET */
 
     .hero-cover {
       position: relative;
       width: 100%;
-      margin: 0;
       overflow: hidden;
-      line-height: 0;
       background: var(--paper);
+      line-height: 0;
     }
 
     .hero-cover-image {
@@ -98,17 +88,15 @@
       object-fit: contain;
     }
 
-    /* Áreas clicáveis sobre a navegação que já está na imagem */
-
     .cover-link {
       position: absolute;
       top: 7%;
       height: 6%;
       z-index: 2;
       display: block;
+      overflow: hidden;
       color: transparent;
       font-size: 1px;
-      overflow: hidden;
     }
 
     .cover-gallery {
@@ -163,9 +151,7 @@
       font-size: 15px;
     }
 
-    /* =================================
-       GALERIA
-    ================================= */
+    /* GALERIA */
 
     .gallery {
       padding-block: 58px 100px;
@@ -198,7 +184,7 @@
       background: var(--accent);
     }
 
-    h1, h2, .serif {
+    h1, h2 {
       font-family: var(--serif);
       font-weight: 400;
     }
@@ -241,7 +227,7 @@
     }
 
     .gallery-item:hover img {
-      filter: brightness(.91);
+      filter: brightness(.92);
     }
 
     .gallery-item figcaption {
@@ -252,9 +238,7 @@
       line-height: 1.4;
     }
 
-    /* =================================
-       SOBRE
-    ================================= */
+    /* SOBRE */
 
     .about {
       display: grid;
@@ -292,9 +276,7 @@
       line-height: 1.95;
     }
 
-    /* =================================
-       RODAPÉ
-    ================================= */
+    /* RODAPÉ */
 
     footer {
       display: flex;
@@ -328,24 +310,16 @@
       gap: 20px;
     }
 
-    /* =================================
-       ANIMAÇÕES
-    ================================= */
+    /* ANIMAÇÕES OPCIONAIS
+       O conteúdo permanece visível mesmo sem JavaScript. */
 
     .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity .8s ease, transform .8s ease;
-    }
-
-    .reveal.visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: none;
+      transition: opacity .4s ease, transform .4s ease;
     }
 
-    /* =================================
-       VISUALIZADOR DE FOTOGRAFIAS
-    ================================= */
+    /* LIGHTBOX */
 
     .lightbox {
       position: fixed;
@@ -420,49 +394,13 @@
       font-size: 15px;
     }
 
-    /* =================================
-       ACESSIBILIDADE
-    ================================= */
-
-    button:focus-visible,
-    a:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 4px;
+    .gallery-error {
+      grid-column: 1 / -1;
+      padding: 25px 0;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 14px;
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-      }
-
-      .reveal {
-        opacity: 1;
-        transform: none;
-      }
-    }
-
-    /* =================================
-       TABLET
-    ================================= */
-
-    @media (min-width: 761px) and (max-width: 1050px) {
-      .gallery-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 22px 12px;
-      }
-
-      .gallery-item figcaption {
-        font-size: 11px;
-      }
-    }
-
-    /* =================================
-       CELULAR
-    ================================= */
 
     @media (max-width: 760px) {
       .wrap {
@@ -489,7 +427,8 @@
         font-size: 12px;
       }
 
-      /* Quatro fotografias por linha no celular */
+      /* QUATRO FOTOGRAFIAS POR LINHA NO CELULAR */
+
       .gallery-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 17px 7px;
@@ -500,6 +439,7 @@
         font-size: 9px;
         line-height: 1.3;
         letter-spacing: 0;
+        overflow-wrap: anywhere;
       }
 
       .about {
@@ -559,6 +499,14 @@
         gap: 14px 5px;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
   </style>
 </head>
 
@@ -569,44 +517,31 @@
     <!-- CAPA OFICIAL STREET -->
     <section class="hero-cover" id="inicio">
 
-      <!--
-        IMPORTANTE:
-        A imagem capa-site.jpg deve ficar na mesma pasta
-        deste arquivo index.html.
-      -->
-
       <img
         class="hero-cover-image"
-        src="capa-site.jpg"
+        src="./capa-site.jpg"
         alt="Capa STREET: grafite com coroa, pessoa caminhando e Catedral de Brasília"
         fetchpriority="high"
       >
 
-      <!-- Navegação sobre os textos da própria capa -->
-      <a
-        class="cover-link cover-gallery"
-        href="#galeria"
-        aria-label="Ir para a galeria"
-      >Galeria</a>
+      <a class="cover-link cover-gallery"
+         href="#galeria"
+         aria-label="Ir para a galeria">Galeria</a>
 
-      <a
-        class="cover-link cover-about"
-        href="#sobre"
-        aria-label="Ir para sobre"
-      >Sobre</a>
+      <a class="cover-link cover-about"
+         href="#sobre"
+         aria-label="Ir para sobre">Sobre</a>
 
-      <a
-        class="cover-link cover-contact"
-        href="#contato"
-        aria-label="Ir para contato"
-      >Contato</a>
+      <a class="cover-link cover-contact"
+         href="#contato"
+         aria-label="Ir para contato">Contato</a>
 
-      <!-- Botão sobre o ícone de menu da capa -->
       <button
         class="cover-menu-button"
         id="menuButton"
         aria-label="Abrir menu"
         aria-expanded="false"
+        type="button"
       ></button>
 
       <nav class="cover-menu" id="coverMenu" aria-label="Menu principal">
@@ -622,41 +557,41 @@
 
       <div class="section-top">
         <div>
-          <div class="eyebrow reveal">STREET · Arquivo visual</div>
-          <h1 class="reveal">Fragmentos da vida</h1>
+          <div class="eyebrow">STREET · Arquivo visual</div>
+          <h1>Fragmentos da vida</h1>
         </div>
 
-        <p class="reveal">
+        <p>
           A cidade acontece diante da câmera.
           Cada fotografia guarda um instante que não se repete.
         </p>
       </div>
 
-      <div class="gallery-grid" id="galleryGrid"></div>
+      <div class="gallery-grid" id="galleryGrid">
+        <p class="gallery-error">Carregando fotografias...</p>
+      </div>
 
     </section>
 
     <!-- SOBRE -->
     <section class="about wrap" id="sobre">
 
-      <div class="about-mark reveal" aria-hidden="true">
-        ♛
-      </div>
+      <div class="about-mark" aria-hidden="true">♛</div>
 
       <div>
-        <div class="eyebrow reveal">Sobre o projeto</div>
+        <div class="eyebrow">Sobre o projeto</div>
 
-        <h2 class="reveal">
+        <h2>
           Fotografar é perceber o que passa despercebido.
         </h2>
 
-        <p class="reveal">
+        <p>
           A fotografia de rua é um registro da vida como ela acontece:
           encontros, movimentos, pessoas e pequenos detalhes que,
           por um instante, contam uma história.
         </p>
 
-        <p class="reveal">
+        <p>
           Meu olhar busca registrar o cotidiano de forma espontânea,
           encontrando significado nas cenas comuns e nos momentos
           que muitas vezes passam despercebidos.
@@ -685,7 +620,7 @@
 
   </footer>
 
-  <!-- VISUALIZADOR DE FOTOGRAFIAS -->
+  <!-- VISUALIZADOR -->
   <div
     class="lightbox"
     id="lightbox"
@@ -698,12 +633,14 @@
       class="lightbox-close"
       id="closeLightbox"
       aria-label="Fechar fotografia"
+      type="button"
     >×</button>
 
     <button
       class="lightbox-arrow lightbox-prev"
       id="prevPhoto"
       aria-label="Fotografia anterior"
+      type="button"
     >‹</button>
 
     <img id="lightboxImage" src="" alt="">
@@ -712,6 +649,7 @@
       class="lightbox-arrow lightbox-next"
       id="nextPhoto"
       aria-label="Próxima fotografia"
+      type="button"
     >›</button>
 
     <div class="lightbox-caption" id="lightboxCaption"></div>
@@ -719,9 +657,7 @@
   </div>
 
   <script>
-    /* =================================
-       MENU DA CAPA
-    ================================= */
+    /* MENU */
 
     const menuButton = document.getElementById("menuButton");
     const coverMenu = document.getElementById("coverMenu");
@@ -743,140 +679,160 @@
       });
     });
 
-    /* =================================
-       ANIMAÇÕES DE ENTRADA
-    ================================= */
-
-    const revealElements = document.querySelectorAll(".reveal");
-
-    let revealObserver = null;
-
-    if ("IntersectionObserver" in window) {
-      revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      }, {
-        threshold: 0.10
-      });
-
-      revealElements.forEach(element => {
-        revealObserver.observe(element);
-      });
-
-    } else {
-      revealElements.forEach(element => {
-        element.classList.add("visible");
-      });
-    }
-
-    /* =================================
-       CARREGAMENTO DA GALERIA
-    ================================= */
+    /* GALERIA */
 
     const galleryGrid = document.getElementById("galleryGrid");
 
     const fallbackPhotos = [
-      {
-        name: "DSC_0147.jpg",
-        caption: "Um instante da cidade"
-      },
-      {
-        name: "DSC_0229.jpg",
-        caption: "Entre luzes e sombras"
-      },
-      {
-        name: "DSC_0719.jpg",
-        caption: "Cotidiano em movimento"
-      }
+      "DSC_0147.jpg",
+      "DSC_0229.jpg",
+      "DSC_0719.jpg"
     ];
 
     let galleryPhotos = [];
 
-    function normalizePhotos(photos) {
-      return photos
-        .map(photo => {
-          if (typeof photo === "string") {
-            return {
-              name: photo,
-              caption: photo.replace(/\.[^/.]+$/, "")
-            };
-          }
+    function normalizePhotos(data) {
+      if (!Array.isArray(data)) return [];
 
-          if (photo && typeof photo === "object" && photo.name) {
-            return {
-              name: photo.name,
-              caption: photo.caption || photo.title || photo.name.replace(/\.[^/.]+$/, "")
-            };
-          }
+      return data.map(photo => {
+        if (typeof photo === "string") {
+          return {
+            name: photo,
+            caption: photo.replace(/\.[^/.]+$/, "")
+          };
+        }
 
-          return null;
-        })
-        .filter(photo => photo && photo.name);
+        if (photo && typeof photo === "object") {
+          const name = photo.name || photo.filename || photo.file;
+
+          if (!name) return null;
+
+          return {
+            name: name,
+            caption:
+              photo.caption ||
+              photo.title ||
+              photo.description ||
+              name.replace(/\.[^/.]+$/, "")
+          };
+        }
+
+        return null;
+      }).filter(Boolean);
+    }
+
+    function createPhotoPath(name) {
+      return "./fotos/" + name
+        .split("/")
+        .map(part => encodeURIComponent(part))
+        .join("/");
+    }
+
+    function showGalleryError(message) {
+      galleryGrid.replaceChildren();
+
+      const error = document.createElement("p");
+      error.className = "gallery-error";
+      error.textContent = message;
+
+      galleryGrid.appendChild(error);
+    }
+
+    function renderGallery(photos) {
+      galleryGrid.replaceChildren();
+      galleryPhotos = [];
+
+      photos.forEach(photo => {
+        const figure = document.createElement("figure");
+        figure.className = "gallery-item";
+
+        const img = document.createElement("img");
+        img.src = createPhotoPath(photo.name);
+        img.alt = "Fotografia de rua: " + photo.caption;
+        img.loading = "lazy";
+        img.decoding = "async";
+
+        const caption = document.createElement("figcaption");
+        caption.textContent = photo.caption || "Fotografia de rua";
+
+        img.addEventListener("error", () => {
+          figure.remove();
+
+          galleryPhotos = galleryPhotos.filter(
+            item => item.name !== photo.name
+          );
+
+          if (!galleryPhotos.length) {
+            showGalleryError(
+              "Não foi possível carregar as fotografias. Verifique os arquivos da pasta fotos."
+            );
+          }
+        });
+
+        figure.append(img, caption);
+        galleryGrid.appendChild(figure);
+
+        galleryPhotos.push(photo);
+      });
+
+      if (!photos.length) {
+        showGalleryError(
+          "Nenhuma fotografia foi encontrada no arquivo galeria.json."
+        );
+      }
     }
 
     async function loadPublicGallery() {
-      let photos = fallbackPhotos;
-
       try {
-        const response = await fetch(
-          "galeria.json?atualizacao=" + Date.now()
+        const galleryUrl = new URL(
+          "./galeria.json",
+          window.location.href
         );
 
-        if (response.ok) {
-          const data = await response.json();
+        galleryUrl.searchParams.set(
+          "atualizacao",
+          Date.now().toString()
+        );
 
-          if (Array.isArray(data.photos)) {
-            photos = normalizePhotos(data.photos);
-          }
+        const response = await fetch(galleryUrl.toString(), {
+          cache: "no-store"
+        });
+
+        if (!response.ok) {
+          throw new Error("Erro HTTP " + response.status);
         }
+
+        const data = await response.json();
+
+        const photoList = Array.isArray(data)
+          ? data
+          : data.photos || data.fotos || [];
+
+        const photos = normalizePhotos(photoList);
+
+        if (!photos.length) {
+          throw new Error("O arquivo não contém uma lista de fotografias válida.");
+        }
+
+        renderGallery(photos);
 
       } catch (error) {
-        console.warn("Não foi possível carregar galeria.json:", error);
+        console.error("Erro ao carregar galeria.json:", error);
+
+        /*
+          Se o JSON falhar, tenta mostrar as fotografias padrão.
+          Isso evita deixar a galeria vazia.
+        */
+
+        const fallback = normalizePhotos(fallbackPhotos);
+
+        renderGallery(fallback);
       }
-
-      galleryPhotos = normalizePhotos(photos);
-
-      galleryGrid.replaceChildren();
-
-      galleryPhotos.forEach((photo, index) => {
-
-        const figure = document.createElement("figure");
-        figure.className = "gallery-item reveal";
-
-        const img = document.createElement("img");
-
-        img.src = "fotos/" + encodeURIComponent(photo.name);
-        img.alt = photo.caption
-          ? "Fotografia de rua: " + photo.caption
-          : "Fotografia de rua";
-
-        img.loading = "lazy";
-        img.decoding = "async";
-        img.dataset.index = index;
-
-        const caption = document.createElement("figcaption");
-        caption.textContent = photo.caption || "Instante urbano";
-
-        figure.append(img, caption);
-        galleryGrid.append(figure);
-
-        if (revealObserver) {
-          revealObserver.observe(figure);
-        } else {
-          figure.classList.add("visible");
-        }
-      });
     }
 
     loadPublicGallery();
 
-    /* =================================
-       LIGHTBOX
-    ================================= */
+    /* LIGHTBOX */
 
     const lightbox = document.getElementById("lightbox");
     const lightboxImage = document.getElementById("lightboxImage");
@@ -896,8 +852,55 @@
 
       const photo = galleryPhotos[currentPhotoIndex];
 
-      lightboxImage.src =
-        "fotos/" + encodeURIComponent(photo.name);
+      lightboxImage.src = createPhotoPath(photo.name);
+      lightboxImage.alt = photo.caption || "Fotografia de rua";
 
-      lightboxImage.alt =
-        "Fotografia de rua: 
+      lightboxCaption.textContent =
+        (currentPhotoIndex + 1) +
+        " / " +
+        galleryPhotos.length +
+        " — " +
+        (photo.caption || "Fotografia de rua");
+    }
+
+    function openLightbox(index) {
+      showPhoto(index);
+      lightbox.classList.add("open");
+      document.body.style.overflow = "hidden";
+      closeButton.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      document.body.style.overflow = "";
+      lightboxImage.src = "";
+    }
+
+    function nextPhoto() {
+      showPhoto(currentPhotoIndex + 1);
+    }
+
+    function previousPhoto() {
+      showPhoto(currentPhotoIndex - 1);
+    }
+
+    galleryGrid.addEventListener("click", event => {
+      const image = event.target.closest("img");
+
+      if (!image) return;
+
+      const figure = image.closest(".gallery-item");
+      const index = Array.from(galleryGrid.children).indexOf(figure);
+
+      if (index >= 0) {
+        openLightbox(index);
+      }
+    });
+
+    closeButton.addEventListener("click", closeLightbox);
+    nextButton.addEventListener("click", nextPhoto);
+    prevButton.addEventListener("click", previousPhoto);
+
+    lightbox.addEventListener("click", event => {
+      if (event.target === lightbox) {
+ 
