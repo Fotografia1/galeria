@@ -1,17 +1,16 @@
 
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#faf9f6">
-  <meta name="description" content="Fotografia de rua. Cada segundo é uma cena. Cada foto, uma história.">
-  <title>Fotografia de Rua — Cada instante, uma história</title>
+  <meta name="theme-color" content="#e9e2d6">
+  <meta name="description" content="STREET — Fotografia de rua. Cada instante, uma história.">
+  <title>STREET — Fotografia de Rua</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-M5HM1J7N88"></script>
@@ -21,15 +20,17 @@
     gtag('js', new Date());
     gtag('config', 'G-M5HM1J7N88');
   </script>
-  <!-- Fim do Google Analytics -->
 
   <style>
     :root {
-      --paper: #faf9f6;
-      --ink: #20201e;
-      --muted: #77746d;
-      --line: #dedbd4;
-      --accent: #a49681;
+      --paper: #eee8dc;
+      --paper-light: #f5f0e7;
+      --ink: #211f1b;
+      --muted: #70695f;
+      --line: #cfc5b6;
+      --accent: #998873;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", sans-serif;
     }
 
     * {
@@ -38,14 +39,25 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 90px;
+      scroll-padding-top: 30px;
     }
 
     body {
       margin: 0;
-      background: var(--paper);
+      background-color: var(--paper);
       color: var(--ink);
-      font-family: "DM Sans", sans-serif;
+      font-family: var(--sans);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .13;
+      background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
     }
 
     a {
@@ -57,248 +69,199 @@
       font: inherit;
     }
 
+    img {
+      max-width: 100%;
+    }
+
     .wrap {
-      width: min(1380px, 90%);
+      width: min(1380px, 94%);
       margin-inline: auto;
     }
 
-    header {
-      min-height: 88px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      border-bottom: 1px solid var(--line);
-    }
+    /* =================================
+       CAPA OFICIAL STREET
+    ================================= */
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border: 1px solid var(--ink);
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-    }
-
-    nav {
-      display: flex;
-      gap: clamp(16px, 3vw, 42px);
-      font-size: 10px;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-    }
-
-    nav a {
-      transition: opacity .2s;
-    }
-
-    nav a:hover {
-      opacity: .55;
-    }
-
-    .hero {
-      min-height: 690px;
-      display: grid;
-      grid-template-columns: 1fr .95fr;
-      align-items: center;
-      gap: clamp(36px, 7vw, 100px);
-      padding-block: 76px 90px;
-    }
-
-    .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-    }
-
-    .eyebrow::after {
-      content: "";
-      width: 48px;
-      height: 1px;
-      background: var(--accent);
-    }
-
-    h1, h2, .serif {
-      font-family: "Playfair Display", Georgia, serif;
-      font-weight: 400;
-    }
-
-    h1 {
-      max-width: 690px;
-      margin: 28px 0;
-      font-size: clamp(42px, 5.4vw, 76px);
-      line-height: 1.08;
-      letter-spacing: -.045em;
-    }
-
-    h1 em {
-      color: #827563;
-      font-weight: 400;
-    }
-
-    .intro {
-      max-width: 440px;
-      color: #625f58;
-      font-size: 14px;
-      line-height: 1.9;
-    }
-
-    .cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 28px;
-      margin-top: 26px;
-      padding: 16px 20px;
-      border: 1px solid var(--ink);
-      font-size: 10px;
-      letter-spacing: .15em;
-      text-transform: uppercase;
-      transition: background .25s, color .25s;
-    }
-
-    .cta:hover {
-      background: var(--ink);
-      color: white;
-    }
-
-    .cta span {
-      font-size: 18px;
-    }
-
-    .hero-visual {
+    .hero-cover {
       position: relative;
       width: 100%;
-      max-width: 600px;
-      justify-self: end;
-      padding: 0 16px 20px 0;
+      margin: 0;
+      overflow: hidden;
+      line-height: 0;
+      background: var(--paper);
     }
 
-    /* Foto de abertura: preserva a imagem completa. */
-    .hero-photo {
+    .hero-cover-image {
       display: block;
       width: 100%;
       height: auto;
-      max-height: 600px;
       object-fit: contain;
+    }
+
+    /* Áreas clicáveis sobre a navegação que já está na imagem */
+
+    .cover-link {
+      position: absolute;
+      top: 7%;
+      height: 6%;
+      z-index: 2;
+      display: block;
+      color: transparent;
+      font-size: 1px;
+      overflow: hidden;
+    }
+
+    .cover-gallery {
+      left: 4%;
+      width: 6%;
+    }
+
+    .cover-about {
+      left: 11.5%;
+      width: 5.5%;
+    }
+
+    .cover-contact {
+      left: 18%;
+      width: 7%;
+    }
+
+    .cover-menu-button {
+      position: absolute;
+      top: 4%;
+      right: 3%;
+      z-index: 5;
+      width: 7%;
+      height: 9%;
+      padding: 0;
+      border: 0;
       background: transparent;
+      cursor: pointer;
     }
 
-    .photo-frame {
+    .cover-menu {
       position: absolute;
-      inset: -12px 3px 5px 12px;
-      border: 1px solid #c8c0b4;
-      pointer-events: none;
-    }
-
-    .photo-caption {
-      position: absolute;
-      right: -9px;
-      bottom: 35px;
-      writing-mode: vertical-rl;
-      color: var(--muted);
-      font-size: 9px;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-    }
-
-    .visual-note {
-      position: absolute;
-      bottom: 0;
-      left: -28px;
-      padding: 13px 17px;
-      background: var(--paper);
+      z-index: 6;
+      top: 15%;
+      right: 3%;
+      display: none;
+      min-width: 170px;
+      padding: 18px 22px;
+      background: rgba(245, 240, 231, .97);
       border: 1px solid var(--line);
-      font-family: "Playfair Display", Georgia, serif;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, .14);
+      line-height: 1.5;
+    }
+
+    .cover-menu.open {
+      display: grid;
+      gap: 16px;
+    }
+
+    .cover-menu a {
+      font-family: var(--serif);
       font-size: 15px;
-      font-style: italic;
+    }
+
+    /* =================================
+       GALERIA
+    ================================= */
+
+    .gallery {
+      padding-block: 58px 100px;
     }
 
     .section-top {
       display: flex;
       align-items: end;
       justify-content: space-between;
-      gap: 20px;
-      margin-bottom: 32px;
+      gap: 24px;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
     }
 
-    .section-top h2 {
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::after {
+      content: "";
+      width: 38px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1, h2, .serif {
+      font-family: var(--serif);
+      font-weight: 400;
+    }
+
+    .section-top h1 {
       margin: 12px 0 0;
-      font-size: clamp(32px, 4vw, 48px);
+      font-size: clamp(30px, 4vw, 48px);
       letter-spacing: -.035em;
     }
 
     .section-top p {
       max-width: 280px;
+      margin: 0;
       color: var(--muted);
-      font-size: 12px;
-      line-height: 1.8;
-    }
-
-    .gallery {
-      padding-block: 76px 110px;
-      border-top: 1px solid var(--line);
+      font-family: var(--serif);
+      font-size: 14px;
+      line-height: 1.7;
     }
 
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       align-items: start;
-      gap: 28px 22px;
+      gap: 28px 16px;
     }
 
     .gallery-item {
-      margin: 0;
       min-width: 0;
+      margin: 0;
       cursor: zoom-in;
     }
 
-    /* Galeria: altura automática, sem cortes ou proporção forçada. */
     .gallery-item img {
       display: block;
       width: 100%;
       height: auto;
-      aspect-ratio: auto;
       object-fit: contain;
-      background: transparent;
-      transition: filter .3s;
+      background: rgba(0, 0, 0, .035);
+      transition: filter .3s ease;
     }
 
     .gallery-item:hover img {
-      filter: brightness(.94);
+      filter: brightness(.91);
     }
 
     .gallery-item figcaption {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 13px;
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: .12em;
-      text-transform: uppercase;
+      padding-top: 9px;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 12px;
+      line-height: 1.4;
     }
+
+    /* =================================
+       SOBRE
+    ================================= */
 
     .about {
       display: grid;
-      grid-template-columns: .9fr 1fr;
-      gap: clamp(35px, 7vw, 100px);
+      grid-template-columns: .85fr 1fr;
       align-items: center;
-      padding-block: 85px;
+      gap: clamp(35px, 7vw, 100px);
+      padding-block: 75px;
       border-top: 1px solid var(--line);
     }
 
@@ -308,41 +271,71 @@
       place-items: center;
       border: 1px solid var(--line);
       background:
-        linear-gradient(135deg, transparent 49.8%, #e7e2d9 50%, transparent 50.2%);
-      color: var(--accent);
-      font-size: 64px;
+        linear-gradient(135deg, transparent 49.8%, #d9d0c3 50%, transparent 50.2%);
+      color: var(--ink);
+      font-size: 70px;
+      font-family: var(--serif);
     }
 
     .about h2 {
       max-width: 520px;
       margin: 18px 0;
-      font-size: clamp(35px, 4vw, 52px);
+      font-size: clamp(34px, 4vw, 52px);
       line-height: 1.13;
       letter-spacing: -.035em;
     }
 
     .about p {
-      max-width: 500px;
-      color: #625f58;
+      max-width: 520px;
+      color: #625c53;
       font-size: 14px;
       line-height: 1.95;
     }
 
+    /* =================================
+       RODAPÉ
+    ================================= */
+
     footer {
       display: flex;
+      align-items: center;
       justify-content: space-between;
       gap: 20px;
-      padding-block: 28px;
+      padding-block: 27px;
       border-top: 1px solid var(--line);
       color: var(--muted);
       font-size: 10px;
       letter-spacing: .1em;
     }
 
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 14px;
+      letter-spacing: 0;
+    }
+
+    .footer-crown {
+      font-size: 30px;
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    /* =================================
+       ANIMAÇÕES
+    ================================= */
+
     .reveal {
       opacity: 0;
-      transform: translateY(28px);
-      transition: opacity .9s ease, transform .9s ease;
+      transform: translateY(22px);
+      transition: opacity .8s ease, transform .8s ease;
     }
 
     .reveal.visible {
@@ -350,28 +343,20 @@
       transform: translateY(0);
     }
 
-    .delay-1 {
-      transition-delay: .15s;
-    }
-
-    .delay-2 {
-      transition-delay: .3s;
-    }
-
-    .delay-3 {
-      transition-delay: .45s;
-    }
+    /* =================================
+       VISUALIZADOR DE FOTOGRAFIAS
+    ================================= */
 
     .lightbox {
       position: fixed;
-      z-index: 10;
+      z-index: 20;
       inset: 0;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      background: rgba(20, 20, 19, .94);
-      cursor: zoom-out;
+      padding: 55px 60px 85px;
+      background: rgba(15, 15, 14, .96);
+      touch-action: pan-y;
     }
 
     .lightbox.open {
@@ -380,26 +365,75 @@
 
     .lightbox img {
       display: block;
-      max-width: 94vw;
-      max-height: 88vh;
+      max-width: 92vw;
+      max-height: 78vh;
       width: auto;
       height: auto;
       object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
     }
 
-    .lightbox button {
+    .lightbox-close,
+    .lightbox-arrow {
       position: absolute;
-      top: 18px;
-      right: 24px;
-      color: white;
+      display: grid;
+      place-items: center;
       border: 0;
       background: transparent;
-      font-size: 32px;
+      color: white;
       cursor: pointer;
     }
 
+    .lightbox-close {
+      top: 15px;
+      right: 22px;
+      width: 45px;
+      height: 45px;
+      font-size: 35px;
+    }
+
+    .lightbox-arrow {
+      top: 50%;
+      width: 45px;
+      height: 60px;
+      transform: translateY(-50%);
+      font-size: 38px;
+    }
+
+    .lightbox-prev {
+      left: 10px;
+    }
+
+    .lightbox-next {
+      right: 10px;
+    }
+
+    .lightbox-caption {
+      position: absolute;
+      bottom: 25px;
+      left: 15px;
+      right: 15px;
+      color: #eee8dc;
+      text-align: center;
+      font-family: var(--serif);
+      font-size: 15px;
+    }
+
+    /* =================================
+       ACESSIBILIDADE
+    ================================= */
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+      *,
+      *::before,
+      *::after {
         scroll-behavior: auto !important;
         animation-duration: .01ms !important;
         transition-duration: .01ms !important;
@@ -411,196 +445,247 @@
       }
     }
 
+    /* =================================
+       TABLET
+    ================================= */
+
+    @media (min-width: 761px) and (max-width: 1050px) {
+      .gallery-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 22px 12px;
+      }
+
+      .gallery-item figcaption {
+        font-size: 11px;
+      }
+    }
+
+    /* =================================
+       CELULAR
+    ================================= */
+
     @media (max-width: 760px) {
       .wrap {
-        width: 88%;
-      }
-
-      header {
-        min-height: 76px;
-        flex-wrap: wrap;
-        padding-block: 17px;
-      }
-
-      .brand {
-        font-size: 10px;
-      }
-
-      .brand-mark {
-        width: 29px;
-        height: 29px;
-      }
-
-      nav {
-        width: 100%;
-        justify-content: space-between;
-        gap: 12px;
-        font-size: 9px;
-      }
-
-      .hero {
-        min-height: auto;
-        grid-template-columns: 1fr;
-        gap: 48px;
-        padding-block: 64px 70px;
-      }
-
-      h1 {
-        font-size: clamp(43px, 11vw, 62px);
-      }
-
-      .hero-visual {
-        width: 100%;
-        max-width: 600px;
-        justify-self: center;
-        margin-left: 0;
-      }
-
-      .hero-photo {
-        width: 100%;
-        height: auto;
-        max-height: none;
-      }
-
-      .visual-note {
-        left: -8px;
+        width: 94%;
       }
 
       .gallery {
-        padding-block: 60px 75px;
+        padding-block: 38px 65px;
       }
 
       .section-top {
         align-items: start;
         flex-direction: column;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .section-top h1 {
+        font-size: 31px;
       }
 
       .section-top p {
-        margin-bottom: 0;
+        max-width: 100%;
+        font-size: 12px;
       }
 
+      /* Quatro fotografias por linha no celular */
       .gallery-grid {
-        grid-template-columns: 1fr;
-        gap: 30px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 17px 7px;
       }
 
-      .gallery-item img {
-        width: 100%;
-        height: auto;
-        aspect-ratio: auto;
-        object-fit: contain;
+      .gallery-item figcaption {
+        padding-top: 6px;
+        font-size: 9px;
+        line-height: 1.3;
+        letter-spacing: 0;
       }
 
       .about {
         grid-template-columns: 1fr;
-        padding-block: 65px;
-        gap: 32px;
+        gap: 28px;
+        padding-block: 55px;
       }
 
       .about-mark {
-        min-height: 230px;
+        min-height: 190px;
+        font-size: 55px;
+      }
+
+      .about h2 {
+        font-size: 35px;
+      }
+
+      .about p {
+        font-size: 13px;
       }
 
       footer {
+        align-items: flex-start;
         flex-direction: column;
         line-height: 1.8;
+      }
+
+      .footer-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .lightbox {
+        padding: 50px 35px 80px;
+      }
+
+      .lightbox img {
+        max-width: 100%;
+        max-height: 75vh;
+      }
+
+      .lightbox-prev {
+        left: 0;
+      }
+
+      .lightbox-next {
+        right: 0;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .gallery-item figcaption {
+        font-size: 8px;
+      }
+
+      .gallery-grid {
+        gap: 14px 5px;
       }
     }
   </style>
 </head>
 
 <body>
-  <header class="wrap">
-    <a class="brand" href="#inicio" aria-label="Página inicial">
-      <span class="brand-mark">◉</span>
-      <span>Fotografia de Rua</span>
-    </a>
-
-    <nav aria-label="Navegação principal">
-      <a href="#galeria">Galeria</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#contato">Contato</a>
-    </nav>
-  </header>
 
   <main>
-    <section class="hero wrap" id="inicio">
-      <div class="hero-copy">
-        <div class="eyebrow reveal">Fotografia · Cotidiano · Vida</div>
 
-        <h1 class="reveal delay-1">
-          Cada segundo é uma cena.
-          Cada foto, <em>uma história.</em>
-        </h1>
+    <!-- CAPA OFICIAL STREET -->
+    <section class="hero-cover" id="inicio">
 
-        <p class="intro reveal delay-2">
-          O cotidiano visto por outro olhar, registrando a beleza
-          nos detalhes e nas pessoas que fazem a cidade pulsar.
-        </p>
+      <!--
+        IMPORTANTE:
+        A imagem capa-site.jpg deve ficar na mesma pasta
+        deste arquivo index.html.
+      -->
 
-        <a class="cta reveal delay-3" href="#galeria">
-          Explorar galeria <span>↓</span>
-        </a>
-      </div>
+      <img
+        class="hero-cover-image"
+        src="capa-site.jpg"
+        alt="Capa STREET: grafite com coroa, pessoa caminhando e Catedral de Brasília"
+        fetchpriority="high"
+      >
 
-      <div class="hero-visual reveal delay-2">
-        <div class="photo-frame"></div>
-        <img
-          class="hero-photo"
-          src="fotos/DSC_0147.jpg"
-          alt="Fotografia de rua: um instante do cotidiano"
-          fetchpriority="high"
-        >
-        <span class="photo-caption">Instantes reais · Histórias únicas</span>
-        <div class="visual-note">Momentos que não se repetem.</div>
-      </div>
+      <!-- Navegação sobre os textos da própria capa -->
+      <a
+        class="cover-link cover-gallery"
+        href="#galeria"
+        aria-label="Ir para a galeria"
+      >Galeria</a>
+
+      <a
+        class="cover-link cover-about"
+        href="#sobre"
+        aria-label="Ir para sobre"
+      >Sobre</a>
+
+      <a
+        class="cover-link cover-contact"
+        href="#contato"
+        aria-label="Ir para contato"
+      >Contato</a>
+
+      <!-- Botão sobre o ícone de menu da capa -->
+      <button
+        class="cover-menu-button"
+        id="menuButton"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+      ></button>
+
+      <nav class="cover-menu" id="coverMenu" aria-label="Menu principal">
+        <a href="#galeria">Galeria</a>
+        <a href="#sobre">Sobre o projeto</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
     </section>
 
+    <!-- GALERIA -->
     <section class="gallery wrap" id="galeria">
+
       <div class="section-top">
         <div>
-          <div class="eyebrow reveal">Arquivo visual</div>
-          <h2 class="reveal delay-1">Fragmentos da vida</h2>
+          <div class="eyebrow reveal">STREET · Arquivo visual</div>
+          <h1 class="reveal">Fragmentos da vida</h1>
         </div>
 
-        <p class="reveal delay-2">
-          Três olhares. Mil histórias.
-          A vida acontecendo diante da câmera.
+        <p class="reveal">
+          A cidade acontece diante da câmera.
+          Cada fotografia guarda um instante que não se repete.
         </p>
       </div>
 
       <div class="gallery-grid" id="galleryGrid"></div>
+
     </section>
 
+    <!-- SOBRE -->
     <section class="about wrap" id="sobre">
-      <div class="about-mark reveal" aria-hidden="true">◉</div>
+
+      <div class="about-mark reveal" aria-hidden="true">
+        ♛
+      </div>
 
       <div>
         <div class="eyebrow reveal">Sobre o projeto</div>
 
-        <h2 class="reveal delay-1">
-          Fotografar é ver o que passa despercebido.
+        <h2 class="reveal">
+          Fotografar é perceber o que passa despercebido.
         </h2>
 
-        <p class="reveal delay-2">
+        <p class="reveal">
           A fotografia de rua é um registro da vida como ela acontece:
           encontros, movimentos, pessoas e pequenos detalhes que,
           por um instante, contam uma história.
         </p>
 
-        <p class="reveal delay-3">
-          Cada imagem é um fragmento do tempo — um momento real que
-          nunca acontecerá exatamente da mesma maneira.
+        <p class="reveal">
+          Meu olhar busca registrar o cotidiano de forma espontânea,
+          encontrando significado nas cenas comuns e nos momentos
+          que muitas vezes passam despercebidos.
         </p>
       </div>
+
     </section>
+
   </main>
 
+  <!-- RODAPÉ -->
   <footer class="wrap" id="contato">
-    <span>FOTOGRAFIA DE RUA · UM OLHAR SOBRE A VIDA REAL</span>
-    <a href="#inicio">Voltar ao início ↑</a>
+
+    <div class="footer-brand">
+      <span class="footer-crown">♛</span>
+      <span>
+        Fotografia de Rua<br>
+        Brasília · 2026
+      </span>
+    </div>
+
+    <div class="footer-right">
+      <span>STREET · CADA INSTANTE, UMA HISTÓRIA</span>
+      <a href="#inicio">Voltar ao início ↑</a>
+    </div>
+
   </footer>
 
+  <!-- VISUALIZADOR DE FOTOGRAFIAS -->
   <div
     class="lightbox"
     id="lightbox"
@@ -608,122 +693,211 @@
     aria-modal="true"
     aria-label="Fotografia ampliada"
   >
-    <button id="closeLightbox" aria-label="Fechar fotografia">×</button>
+
+    <button
+      class="lightbox-close"
+      id="closeLightbox"
+      aria-label="Fechar fotografia"
+    >×</button>
+
+    <button
+      class="lightbox-arrow lightbox-prev"
+      id="prevPhoto"
+      aria-label="Fotografia anterior"
+    >‹</button>
+
     <img id="lightboxImage" src="" alt="">
+
+    <button
+      class="lightbox-arrow lightbox-next"
+      id="nextPhoto"
+      aria-label="Próxima fotografia"
+    >›</button>
+
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+
   </div>
 
   <script>
-    // Anima os elementos quando entram na tela.
+    /* =================================
+       MENU DA CAPA
+    ================================= */
+
+    const menuButton = document.getElementById("menuButton");
+    const coverMenu = document.getElementById("coverMenu");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = coverMenu.classList.toggle("open");
+
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute(
+        "aria-label",
+        isOpen ? "Fechar menu" : "Abrir menu"
+      );
+    });
+
+    coverMenu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        coverMenu.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    /* =================================
+       ANIMAÇÕES DE ENTRADA
+    ================================= */
+
     const revealElements = document.querySelectorAll(".reveal");
 
+    let revealObserver = null;
+
     if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
           if (entry.isIntersecting) {
             entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
+            revealObserver.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.12 });
+      }, {
+        threshold: 0.10
+      });
 
-      revealElements.forEach((element) => observer.observe(element));
+      revealElements.forEach(element => {
+        revealObserver.observe(element);
+      });
+
     } else {
-      revealElements.forEach((element) => {
+      revealElements.forEach(element => {
         element.classList.add("visible");
       });
     }
 
-    // Ampliação opcional ao clicar na fotografia.
-    const lightbox = document.getElementById("lightbox");
-    const lightboxImage = document.getElementById("lightboxImage");
-    const closeButton = document.getElementById("closeLightbox");
+    /* =================================
+       CARREGAMENTO DA GALERIA
+    ================================= */
 
     const galleryGrid = document.getElementById("galleryGrid");
 
+    const fallbackPhotos = [
+      {
+        name: "DSC_0147.jpg",
+        caption: "Um instante da cidade"
+      },
+      {
+        name: "DSC_0229.jpg",
+        caption: "Entre luzes e sombras"
+      },
+      {
+        name: "DSC_0719.jpg",
+        caption: "Cotidiano em movimento"
+      }
+    ];
+
+    let galleryPhotos = [];
+
+    function normalizePhotos(photos) {
+      return photos
+        .map(photo => {
+          if (typeof photo === "string") {
+            return {
+              name: photo,
+              caption: photo.replace(/\.[^/.]+$/, "")
+            };
+          }
+
+          if (photo && typeof photo === "object" && photo.name) {
+            return {
+              name: photo.name,
+              caption: photo.caption || photo.title || photo.name.replace(/\.[^/.]+$/, "")
+            };
+          }
+
+          return null;
+        })
+        .filter(photo => photo && photo.name);
+    }
+
     async function loadPublicGallery() {
-      const fallbackPhotos = ["DSC_0147.jpg", "DSC_0229.jpg", "DSC_0719.jpg"];
-      let photoNames = fallbackPhotos;
+      let photos = fallbackPhotos;
 
       try {
-        const response = await fetch("galeria.json?atualizacao=" + Date.now());
+        const response = await fetch(
+          "galeria.json?atualizacao=" + Date.now()
+        );
+
         if (response.ok) {
           const data = await response.json();
+
           if (Array.isArray(data.photos)) {
-            photoNames = data.photos.map(photo =>
-              typeof photo === "string" ? photo : photo.name
-            ).filter(Boolean);
+            photos = normalizePhotos(data.photos);
           }
         }
+
       } catch (error) {
-        console.warn("Usando fotografias padrão:", error);
+        console.warn("Não foi possível carregar galeria.json:", error);
       }
+
+      galleryPhotos = normalizePhotos(photos);
 
       galleryGrid.replaceChildren();
 
-      photoNames.forEach((name, index) => {
+      galleryPhotos.forEach((photo, index) => {
+
         const figure = document.createElement("figure");
         figure.className = "gallery-item reveal";
 
         const img = document.createElement("img");
-        img.src = "fotos/" + encodeURIComponent(name);
-        img.alt = "Fotografia de rua: " + name;
+
+        img.src = "fotos/" + encodeURIComponent(photo.name);
+        img.alt = photo.caption
+          ? "Fotografia de rua: " + photo.caption
+          : "Fotografia de rua";
+
         img.loading = "lazy";
+        img.decoding = "async";
+        img.dataset.index = index;
 
         const caption = document.createElement("figcaption");
-        const first = document.createElement("span");
-        first.textContent = String(index + 1).padStart(2, "0") + " / Instante";
-        const second = document.createElement("span");
-        second.textContent = "Fotografia";
+        caption.textContent = photo.caption || "Instante urbano";
 
-        caption.append(first, second);
         figure.append(img, caption);
         galleryGrid.append(figure);
 
-        if (typeof observer !== "undefined") {
-          observer.observe(figure);
+        if (revealObserver) {
+          revealObserver.observe(figure);
         } else {
           figure.classList.add("visible");
         }
       });
-
-      const hero = document.querySelector(".hero-photo");
-      if (hero && photoNames.length) {
-        hero.src = "fotos/" + encodeURIComponent(photoNames[0]);
-      }
     }
 
     loadPublicGallery();
 
-    galleryGrid.addEventListener("click", (event) => {
-      const image = event.target.closest("img");
-      if (!image) return;
-      lightboxImage.src = image.src;
-      lightboxImage.alt = image.alt;
-      lightbox.classList.add("open");
-      document.body.style.overflow = "hidden";
-      closeButton.focus();
-    });
+    /* =================================
+       LIGHTBOX
+    ================================= */
 
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const lightboxCaption = document.getElementById("lightboxCaption");
 
-    function closeLightbox() {
-      lightbox.classList.remove("open");
-      document.body.style.overflow = "";
-      lightboxImage.src = "";
-    }
+    const closeButton = document.getElementById("closeLightbox");
+    const prevButton = document.getElementById("prevPhoto");
+    const nextButton = document.getElementById("nextPhoto");
 
-    closeButton.addEventListener("click", closeLightbox);
+    let currentPhotoIndex = 0;
 
-    lightbox.addEventListener("click", (event) => {
-      if (event.target === lightbox) {
-        closeLightbox();
-      }
-    });
+    function showPhoto(index) {
+      if (!galleryPhotos.length) return;
 
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        closeLightbox();
-      }
-    });
-  </script>
-</body>
-</html>
+      currentPhotoIndex =
+        (index + galleryPhotos.length) % galleryPhotos.length;
+
+      const photo = galleryPhotos[currentPhotoIndex];
+
+      lightboxImage.src =
+        "fotos/" + encodeURIComponent(photo.name);
+
+      lightboxImage.alt =
+        "Fotografia de rua: 
