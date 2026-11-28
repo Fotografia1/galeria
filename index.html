@@ -2,909 +2,767 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#eee8dc">
-  <meta name="description" content="STREET — Fotografia de rua. Cada instante, uma história.">
-  <title>STREET — Fotografia de Rua</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-M5HM1J7N88"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-M5HM1J7N88');
-  </script>
-
-  <style>
-    :root {
-      --paper: #eee8dc;
-      --ink: #211f1b;
-      --muted: #70695f;
-      --line: #cfc5b6;
-      --accent: #998873;
-      --serif: "Playfair Display", Georgia, serif;
-      --sans: "DM Sans", sans-serif;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 25px;
-    }
-
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      opacity: .10;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-    }
-
-    .wrap {
-      width: min(1380px, 94%);
-      margin-inline: auto;
-    }
-
-    /* CAPA STREET */
-
-    .hero-cover {
-      position: relative;
-      width: 100%;
-      overflow: hidden;
-      background: var(--paper);
-      line-height: 0;
-    }
-
-    .hero-cover-image {
-      display: block;
-      width: 100%;
-      height: auto;
-      object-fit: contain;
-    }
-
-    .cover-link {
-      position: absolute;
-      top: 7%;
-      height: 6%;
-      z-index: 2;
-      display: block;
-      overflow: hidden;
-      color: transparent;
-      font-size: 1px;
-    }
-
-    .cover-gallery {
-      left: 4%;
-      width: 6%;
-    }
-
-    .cover-about {
-      left: 11.5%;
-      width: 5.5%;
-    }
-
-    .cover-contact {
-      left: 18%;
-      width: 7%;
-    }
-
-    .cover-menu-button {
-      position: absolute;
-      top: 4%;
-      right: 3%;
-      z-index: 5;
-      width: 7%;
-      height: 9%;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      cursor: pointer;
-    }
-
-    .cover-menu {
-      position: absolute;
-      z-index: 6;
-      top: 15%;
-      right: 3%;
-      display: none;
-      min-width: 170px;
-      padding: 18px 22px;
-      background: rgba(245, 240, 231, .97);
-      border: 1px solid var(--line);
-      box-shadow: 0 8px 25px rgba(0, 0, 0, .14);
-      line-height: 1.5;
-    }
-
-    .cover-menu.open {
-      display: grid;
-      gap: 16px;
-    }
-
-    .cover-menu a {
-      font-family: var(--serif);
-      font-size: 15px;
-    }
-
-    /* GALERIA */
-
-    .gallery {
-      padding-block: 58px 100px;
-    }
-
-    .section-top {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 24px;
-      margin-bottom: 30px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-    }
-
-    .eyebrow::after {
-      content: "";
-      width: 38px;
-      height: 1px;
-      background: var(--accent);
-    }
-
-    h1, h2 {
-      font-family: var(--serif);
-      font-weight: 400;
-    }
-
-    .section-top h1 {
-      margin: 12px 0 0;
-      font-size: clamp(30px, 4vw, 48px);
-      letter-spacing: -.035em;
-    }
-
-    .section-top p {
-      max-width: 280px;
-      margin: 0;
-      color: var(--muted);
-      font-family: var(--serif);
-      font-size: 14px;
-      line-height: 1.7;
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      align-items: start;
-      gap: 28px 16px;
-    }
-
-    .gallery-item {
-      min-width: 0;
-      margin: 0;
-      cursor: zoom-in;
-    }
-
-    .gallery-item img {
-      display: block;
-      width: 100%;
-      height: auto;
-      object-fit: contain;
-      background: rgba(0, 0, 0, .035);
-      transition: filter .3s ease;
-    }
-
-    .gallery-item:hover img {
-      filter: brightness(.92);
-    }
-
-    .gallery-item figcaption {
-      padding-top: 9px;
-      color: var(--ink);
-      font-family: var(--serif);
-      font-size: 12px;
-      line-height: 1.4;
-    }
-
-    /* SOBRE */
-
-    .about {
-      display: grid;
-      grid-template-columns: .85fr 1fr;
-      align-items: center;
-      gap: clamp(35px, 7vw, 100px);
-      padding-block: 75px;
-      border-top: 1px solid var(--line);
-    }
-
-    .about-mark {
-      min-height: 330px;
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--line);
-      background:
-        linear-gradient(135deg, transparent 49.8%, #d9d0c3 50%, transparent 50.2%);
-      color: var(--ink);
-      font-size: 70px;
-      font-family: var(--serif);
-    }
-
-    .about h2 {
-      max-width: 520px;
-      margin: 18px 0;
-      font-size: clamp(34px, 4vw, 52px);
-      line-height: 1.13;
-      letter-spacing: -.035em;
-    }
-
-    .about p {
-      max-width: 520px;
-      color: #625c53;
-      font-size: 14px;
-      line-height: 1.95;
-    }
-
-    /* RODAPÉ */
-
-    footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding-block: 27px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: .1em;
-    }
-
-    .footer-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: var(--ink);
-      font-family: var(--serif);
-      font-size: 14px;
-      letter-spacing: 0;
-    }
-
-    .footer-crown {
-      font-size: 30px;
-    }
-
-    .footer-right {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-
-    /* LIGHTBOX */
-
-    .lightbox {
-      position: fixed;
-      z-index: 20;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 55px 60px 85px;
-      background: rgba(15, 15, 14, .96);
-      touch-action: pan-y;
-    }
-
-    .lightbox.open {
-      display: flex;
-    }
-
-    .lightbox img {
-      display: block;
-      max-width: 92vw;
-      max-height: 78vh;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      user-select: none;
-      -webkit-user-drag: none;
-    }
-
-    .lightbox-close,
-    .lightbox-arrow {
-      position: absolute;
-      display: grid;
-      place-items: center;
-      border: 0;
-      background: transparent;
-      color: white;
-      cursor: pointer;
-    }
-
-    .lightbox-close {
-      top: 15px;
-      right: 22px;
-      width: 45px;
-      height: 45px;
-      font-size: 35px;
-    }
-
-    .lightbox-arrow {
-      top: 50%;
-      width: 45px;
-      height: 60px;
-      transform: translateY(-50%);
-      font-size: 38px;
-    }
-
-    .lightbox-prev {
-      left: 10px;
-    }
-
-    .lightbox-next {
-      right: 10px;
-    }
-
-    .lightbox-caption {
-      position: absolute;
-      bottom: 25px;
-      left: 15px;
-      right: 15px;
-      color: #eee8dc;
-      text-align: center;
-      font-family: var(--serif);
-      font-size: 15px;
-    }
-
-    .gallery-error {
-      grid-column: 1 / -1;
-      padding: 25px 0;
-      color: var(--muted);
-      font-family: var(--serif);
-      font-size: 14px;
-    }
-
-    @media (max-width: 760px) {
-      .wrap {
-        width: 94%;
-      }
-
-      .gallery {
-        padding-block: 38px 65px;
-      }
-
-      .section-top {
-        align-items: start;
-        flex-direction: column;
-        gap: 12px;
-        margin-bottom: 20px;
-      }
-
-      .section-top h1 {
-        font-size: 31px;
-      }
-
-      .section-top p {
-        max-width: 100%;
-        font-size: 12px;
-      }
-
-      .gallery-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 17px 7px;
-      }
-
-      .gallery-item figcaption {
-        padding-top: 6px;
-        font-size: 9px;
-        line-height: 1.3;
-        overflow-wrap: anywhere;
-      }
-
-      .about {
-        grid-template-columns: 1fr;
-        gap: 28px;
-        padding-block: 55px;
-      }
-
-      .about-mark {
-        min-height: 190px;
-        font-size: 55px;
-      }
-
-      .about h2 {
-        font-size: 35px;
-      }
-
-      .about p {
-        font-size: 13px;
-      }
-
-      footer {
-        align-items: flex-start;
-        flex-direction: column;
-        line-height: 1.8;
-      }
-
-      .footer-right {
-        width: 100%;
-        justify-content: space-between;
-      }
-
-      .lightbox {
-        padding: 50px 35px 80px;
-      }
-
-      .lightbox img {
-        max-width: 100%;
-        max-height: 75vh;
-      }
-
-      .lightbox-prev {
-        left: 0;
-      }
-
-      .lightbox-next {
-        right: 0;
-      }
-    }
-
-    @media (max-width: 360px) {
-      .gallery-item figcaption {
-        font-size: 8px;
-      }
-
-      .gallery-grid {
-        gap: 14px 5px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eee8dc">
+<meta name="description" content="STREET — Fotografia de rua. Cada instante, uma história.">
+<title>STREET — Fotografia de Rua</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M5HM1J7N88"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-M5HM1J7N88');
+</script>
+
+<style>
+:root {
+  --paper:#eee8dc;
+  --ink:#211f1b;
+  --muted:#70695f;
+  --line:#cfc5b6;
+  --accent:#998873;
+  --serif:"Playfair Display",Georgia,serif;
+  --sans:"DM Sans",sans-serif;
+}
+
+* {box-sizing:border-box;}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:25px;
+}
+
+body {
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+}
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.10;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
+}
+
+a {color:inherit;text-decoration:none;}
+button {font:inherit;}
+
+.wrap {
+  width:min(1380px,94%);
+  margin-inline:auto;
+}
+
+/* CAPA STREET */
+
+.hero-cover {
+  position:relative;
+  width:100%;
+  overflow:hidden;
+  background:var(--paper);
+  line-height:0;
+}
+
+.hero-cover-image {
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+}
+
+.cover-link {
+  position:absolute;
+  top:7%;
+  height:6%;
+  z-index:2;
+  display:block;
+  overflow:hidden;
+  color:transparent;
+  font-size:1px;
+}
+
+.cover-gallery {left:4%;width:6%;}
+.cover-about {left:11.5%;width:5.5%;}
+.cover-contact {left:18%;width:7%;}
+
+.cover-menu-button {
+  position:absolute;
+  top:4%;
+  right:3%;
+  z-index:5;
+  width:7%;
+  height:9%;
+  padding:0;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+}
+
+.cover-menu {
+  position:absolute;
+  z-index:6;
+  top:15%;
+  right:3%;
+  display:none;
+  min-width:170px;
+  padding:18px 22px;
+  background:rgba(245,240,231,.97);
+  border:1px solid var(--line);
+  box-shadow:0 8px 25px rgba(0,0,0,.14);
+  line-height:1.5;
+}
+
+.cover-menu.open {
+  display:grid;
+  gap:16px;
+}
+
+.cover-menu a {
+  font-family:var(--serif);
+  font-size:15px;
+}
+
+/* GALERIA */
+
+.gallery {
+  padding-block:58px 100px;
+}
+
+.section-top {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:24px;
+  margin-bottom:30px;
+  padding-bottom:20px;
+  border-bottom:1px solid var(--line);
+}
+
+.eyebrow {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+}
+
+.eyebrow::after {
+  content:"";
+  width:38px;
+  height:1px;
+  background:var(--accent);
+}
+
+h1,h2 {
+  font-family:var(--serif);
+  font-weight:400;
+}
+
+.section-top h1 {
+  margin:12px 0 0;
+  font-size:clamp(30px,4vw,48px);
+  letter-spacing:-.035em;
+}
+
+.section-top p {
+  max-width:280px;
+  margin:0;
+  color:var(--muted);
+  font-family:var(--serif);
+  font-size:14px;
+  line-height:1.7;
+}
+
+.gallery-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  align-items:start;
+  gap:28px 16px;
+}
+
+.gallery-item {
+  min-width:0;
+  margin:0;
+  cursor:zoom-in;
+}
+
+.gallery-item img {
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  background:rgba(0,0,0,.035);
+  transition:filter .3s ease;
+}
+
+.gallery-item:hover img {
+  filter:brightness(.92);
+}
+
+.gallery-item figcaption {
+  padding-top:9px;
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:12px;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+}
+
+/* SOBRE */
+
+.about {
+  display:grid;
+  grid-template-columns:.85fr 1fr;
+  align-items:center;
+  gap:clamp(35px,7vw,100px);
+  padding-block:75px;
+  border-top:1px solid var(--line);
+}
+
+.about-mark {
+  min-height:330px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--line);
+  background:linear-gradient(135deg,transparent 49.8%,#d9d0c3 50%,transparent 50.2%);
+  color:var(--ink);
+  font-size:70px;
+  font-family:var(--serif);
+}
+
+.about h2 {
+  max-width:520px;
+  margin:18px 0;
+  font-size:clamp(34px,4vw,52px);
+  line-height:1.13;
+  letter-spacing:-.035em;
+}
+
+.about p {
+  max-width:520px;
+  color:#625c53;
+  font-size:14px;
+  line-height:1.95;
+}
+
+/* RODAPE */
+
+footer {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding-block:27px;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:.1em;
+}
+
+.footer-brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:14px;
+  letter-spacing:0;
+}
+
+.footer-crown {font-size:30px;}
+
+.footer-right {
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+/* LIGHTBOX */
+
+.lightbox {
+  position:fixed;
+  z-index:20;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:55px 60px 85px;
+  background:rgba(15,15,14,.96);
+  touch-action:pan-y;
+}
+
+.lightbox.open {display:flex;}
+
+.lightbox img {
+  display:block;
+  max-width:92vw;
+  max-height:78vh;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+
+.lightbox-close,
+.lightbox-arrow {
+  position:absolute;
+  display:grid;
+  place-items:center;
+  border:0;
+  background:transparent;
+  color:white;
+  cursor:pointer;
+}
+
+.lightbox-close {
+  top:15px;
+  right:22px;
+  width:45px;
+  height:45px;
+  font-size:35px;
+}
+
+.lightbox-arrow {
+  top:50%;
+  width:45px;
+  height:60px;
+  transform:translateY(-50%);
+  font-size:38px;
+}
+
+.lightbox-prev {left:10px;}
+.lightbox-next {right:10px;}
+
+.lightbox-caption {
+  position:absolute;
+  bottom:25px;
+  left:15px;
+  right:15px;
+  color:#eee8dc;
+  text-align:center;
+  font-family:var(--serif);
+  font-size:15px;
+}
+
+.gallery-error {
+  grid-column:1/-1;
+  padding:25px 0;
+  color:var(--muted);
+  font-family:var(--serif);
+  font-size:14px;
+}
+
+@media(max-width:760px) {
+  .wrap {width:94%;}
+  .gallery {padding-block:38px 65px;}
+
+  .section-top {
+    align-items:start;
+    flex-direction:column;
+    gap:12px;
+    margin-bottom:20px;
+  }
+
+  .section-top h1 {font-size:31px;}
+  .section-top p {
+    max-width:100%;
+    font-size:12px;
+  }
+
+  .gallery-grid {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:17px 7px;
+  }
+
+  .gallery-item figcaption {
+    padding-top:6px;
+    font-size:9px;
+    line-height:1.3;
+  }
+
+  .about {
+    grid-template-columns:1fr;
+    gap:28px;
+    padding-block:55px;
+  }
+
+  .about-mark {
+    min-height:190px;
+    font-size:55px;
+  }
+
+  .about h2 {font-size:35px;}
+  .about p {font-size:13px;}
+
+  footer {
+    align-items:flex-start;
+    flex-direction:column;
+    line-height:1.8;
+  }
+
+  .footer-right {
+    width:100%;
+    justify-content:space-between;
+  }
+
+  .lightbox {padding:50px 35px 80px;}
+
+  .lightbox img {
+    max-width:100%;
+    max-height:75vh;
+  }
+
+  .lightbox-prev {left:0;}
+  .lightbox-next {right:0;}
+}
+
+@media(max-width:360px) {
+  .gallery-item figcaption {font-size:8px;}
+  .gallery-grid {gap:14px 5px;}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto !important;
+    animation-duration:.01ms !important;
+    transition-duration:.01ms !important;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <main>
+<main>
 
-    <!-- CAPA OFICIAL STREET -->
-    <section class="hero-cover" id="inicio">
+  <!-- CAPA OFICIAL -->
+  <section class="hero-cover" id="inicio">
 
-      <!-- NOME EXATO DA SUA FOTOGRAFIA -->
-      <img
-        class="hero-cover-image"
-        src="./Screenshot_2026-11-28-17-26-35-883_com.anthropic.claude-edit.jpg"
-        alt="Capa oficial STREET"
-        fetchpriority="high"
-      >
+    <img
+      class="hero-cover-image"
+      src="./fotos/Screenshot_2026-11-28-17-26-35-883_com.anthropic.claude-edit.jpg"
+      alt="Capa oficial STREET"
+      fetchpriority="high"
+    >
 
-      <a class="cover-link cover-gallery"
-         href="#galeria"
-         aria-label="Ir para a galeria">Galeria</a>
+    <a class="cover-link cover-gallery" href="#galeria" aria-label="Galeria">Galeria</a>
+    <a class="cover-link cover-about" href="#sobre" aria-label="Sobre">Sobre</a>
+    <a class="cover-link cover-contact" href="#contato" aria-label="Contato">Contato</a>
 
-      <a class="cover-link cover-about"
-         href="#sobre"
-         aria-label="Ir para sobre">Sobre</a>
+    <button class="cover-menu-button" id="menuButton"
+      aria-label="Abrir menu" aria-expanded="false" type="button">
+    </button>
 
-      <a class="cover-link cover-contact"
-         href="#contato"
-         aria-label="Ir para contato">Contato</a>
+    <nav class="cover-menu" id="coverMenu" aria-label="Menu principal">
+      <a href="#galeria">Galeria</a>
+      <a href="#sobre">Sobre o projeto</a>
+      <a href="#contato">Contato</a>
+    </nav>
 
-      <button
-        class="cover-menu-button"
-        id="menuButton"
-        aria-label="Abrir menu"
-        aria-expanded="false"
-        type="button"
-      ></button>
+  </section>
 
-      <nav class="cover-menu" id="coverMenu" aria-label="Menu principal">
-        <a href="#galeria">Galeria</a>
-        <a href="#sobre">Sobre o projeto</a>
-        <a href="#contato">Contato</a>
-      </nav>
+  <!-- GALERIA -->
+  <section class="gallery wrap" id="galeria">
 
-    </section>
-
-    <!-- GALERIA -->
-    <section class="gallery wrap" id="galeria">
-
-      <div class="section-top">
-        <div>
-          <div class="eyebrow">STREET · Arquivo visual</div>
-          <h1>Fragmentos da vida</h1>
-        </div>
-
-        <p>
-          A cidade acontece diante da câmera.
-          Cada fotografia guarda um instante que não se repete.
-        </p>
-      </div>
-
-      <div class="gallery-grid" id="galleryGrid">
-        <p class="gallery-error">Carregando fotografias...</p>
-      </div>
-
-    </section>
-
-    <!-- SOBRE -->
-    <section class="about wrap" id="sobre">
-
-      <div class="about-mark" aria-hidden="true">♛</div>
-
+    <div class="section-top">
       <div>
-        <div class="eyebrow">Sobre o projeto</div>
-
-        <h2>
-          Fotografar é perceber o que passa despercebido.
-        </h2>
-
-        <p>
-          A fotografia de rua é um registro da vida como ela acontece:
-          encontros, movimentos, pessoas e pequenos detalhes que,
-          por um instante, contam uma história.
-        </p>
-
-        <p>
-          Meu olhar busca registrar o cotidiano de forma espontânea,
-          encontrando significado nas cenas comuns e nos momentos
-          que muitas vezes passam despercebidos.
-        </p>
+        <div class="eyebrow">STREET · Arquivo visual</div>
+        <h1>Fragmentos da vida</h1>
       </div>
 
-    </section>
-
-  </main>
-
-  <!-- RODAPÉ -->
-  <footer class="wrap" id="contato">
-
-    <div class="footer-brand">
-      <span class="footer-crown">♛</span>
-      <span>
-        Fotografia de Rua<br>
-        Brasília · 2026
-      </span>
+      <p>
+        A cidade acontece diante da câmera.
+        Cada fotografia guarda um instante que não se repete.
+      </p>
     </div>
 
-    <div class="footer-right">
-      <span>STREET · CADA INSTANTE, UMA HISTÓRIA</span>
-      <a href="#inicio">Voltar ao início ↑</a>
+    <div class="gallery-grid" id="galleryGrid">
+      <p class="gallery-error">Carregando fotografias...</p>
     </div>
 
-  </footer>
+  </section>
 
-  <!-- VISUALIZADOR -->
-  <div
-    class="lightbox"
-    id="lightbox"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Fotografia ampliada"
-  >
+  <!-- SOBRE -->
+  <section class="about wrap" id="sobre">
 
-    <button
-      class="lightbox-close"
-      id="closeLightbox"
-      aria-label="Fechar fotografia"
-      type="button"
-    >×</button>
+    <div class="about-mark" aria-hidden="true">♛</div>
 
-    <button
-      class="lightbox-arrow lightbox-prev"
-      id="prevPhoto"
-      aria-label="Fotografia anterior"
-      type="button"
-    >‹</button>
+    <div>
+      <div class="eyebrow">Sobre o projeto</div>
 
-    <img id="lightboxImage" src="" alt="">
+      <h2>Fotografar é perceber o que passa despercebido.</h2>
 
-    <button
-      class="lightbox-arrow lightbox-next"
-      id="nextPhoto"
-      aria-label="Próxima fotografia"
-      type="button"
-    >›</button>
+      <p>
+        A fotografia de rua é um registro da vida como ela acontece:
+        encontros, movimentos, pessoas e pequenos detalhes que,
+        por um instante, contam uma história.
+      </p>
 
-    <div class="lightbox-caption" id="lightboxCaption"></div>
+      <p>
+        Meu olhar busca registrar o cotidiano de forma espontânea,
+        encontrando significado nas cenas comuns e nos momentos
+        que muitas vezes passam despercebidos.
+      </p>
+    </div>
 
+  </section>
+
+</main>
+
+<!-- RODAPÉ -->
+<footer class="wrap" id="contato">
+
+  <div class="footer-brand">
+    <span class="footer-crown">♛</span>
+    <span>
+      Fotografia de Rua<br>
+      Brasília · 2026
+    </span>
   </div>
 
-  <script>
-    /* MENU */
+  <div class="footer-right">
+    <span>STREET · CADA INSTANTE, UMA HISTÓRIA</span>
+    <a href="#inicio">Voltar ao início ↑</a>
+  </div>
 
-    const menuButton = document.getElementById("menuButton");
-    const coverMenu = document.getElementById("coverMenu");
+</footer>
 
-    menuButton.addEventListener("click", () => {
-      const isOpen = coverMenu.classList.toggle("open");
+<!-- VISUALIZADOR -->
+<div class="lightbox" id="lightbox"
+  role="dialog" aria-modal="true" aria-label="Fotografia ampliada">
 
-      menuButton.setAttribute("aria-expanded", String(isOpen));
-      menuButton.setAttribute(
-        "aria-label",
-        isOpen ? "Fechar menu" : "Abrir menu"
+  <button class="lightbox-close" id="closeLightbox"
+    aria-label="Fechar fotografia" type="button">×</button>
+
+  <button class="lightbox-arrow lightbox-prev"
+    id="prevPhoto" aria-label="Fotografia anterior" type="button">‹</button>
+
+  <img id="lightboxImage" src="" alt="">
+
+  <button class="lightbox-arrow lightbox-next"
+    id="nextPhoto" aria-label="Próxima fotografia" type="button">›</button>
+
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+
+</div>
+
+<script>
+
+/* MENU */
+
+const menuButton = document.getElementById("menuButton");
+const coverMenu = document.getElementById("coverMenu");
+
+menuButton.addEventListener("click", () => {
+  const isOpen = coverMenu.classList.toggle("open");
+
+  menuButton.setAttribute("aria-expanded", String(isOpen));
+  menuButton.setAttribute(
+    "aria-label",
+    isOpen ? "Fechar menu" : "Abrir menu"
+  );
+});
+
+coverMenu.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    coverMenu.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
+  });
+});
+
+/* FOTOGRAFIAS */
+
+const galleryGrid = document.getElementById("galleryGrid");
+
+const photoFiles = [
+  "146926.jpg",
+  "146945.jpg",
+  "146989.jpg",
+  "146996.jpg",
+  "152820.jpg",
+  "DSC_0147.jpg",
+  "DSC_0176 (1).jpg",
+  "DSC_0229.jpg",
+  "DSC_0719.jpg"
+];
+
+let galleryPhotos = [];
+
+function createPhotoPath(name) {
+  return "./fotos/" + name
+    .split("/")
+    .map(part => encodeURIComponent(part))
+    .join("/");
+}
+
+function showGalleryError(message) {
+  galleryGrid.replaceChildren();
+
+  const error = document.createElement("p");
+  error.className = "gallery-error";
+  error.textContent = message;
+
+  galleryGrid.appendChild(error);
+}
+
+function renderGallery() {
+  galleryGrid.replaceChildren();
+  galleryPhotos = [];
+
+  photoFiles.forEach(filename => {
+    const photo = {
+      name: filename,
+      caption: filename.replace(/\.[^/.]+$/, "")
+    };
+
+    const figure = document.createElement("figure");
+    figure.className = "gallery-item";
+
+    const img = document.createElement("img");
+    img.src = createPhotoPath(photo.name);
+    img.alt = "Fotografia de rua: " + photo.caption;
+    img.loading = "lazy";
+    img.decoding = "async";
+
+    const caption = document.createElement("figcaption");
+    caption.textContent = photo.caption;
+
+    img.addEventListener("error", () => {
+      figure.remove();
+
+      galleryPhotos = galleryPhotos.filter(
+        item => item.name !== photo.name
       );
-    });
 
-    coverMenu.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        coverMenu.classList.remove("open");
-        menuButton.setAttribute("aria-expanded", "false");
-      });
-    });
-
-    /* GALERIA */
-
-    const galleryGrid = document.getElementById("galleryGrid");
-
-    const fallbackPhotos = [
-      "DSC_0147.jpg",
-      "DSC_0229.jpg",
-      "DSC_0719.jpg"
-    ];
-
-    let galleryPhotos = [];
-
-    function normalizePhotos(data) {
-      if (!Array.isArray(data)) return [];
-
-      return data.map(photo => {
-        if (typeof photo === "string") {
-          return {
-            name: photo,
-            caption: photo.replace(/\.[^/.]+$/, "")
-          };
-        }
-
-        if (photo && typeof photo === "object") {
-          const name = photo.name || photo.filename || photo.file;
-
-          if (!name) return null;
-
-          return {
-            name: name,
-            caption:
-              photo.caption ||
-              photo.title ||
-              photo.description ||
-              name.replace(/\.[^/.]+$/, "")
-          };
-        }
-
-        return null;
-      }).filter(Boolean);
-    }
-
-    function createPhotoPath(name) {
-      return "./fotos/" + name
-        .split("/")
-        .map(part => encodeURIComponent(part))
-        .join("/");
-    }
-
-    function showGalleryError(message) {
-      galleryGrid.replaceChildren();
-
-      const error = document.createElement("p");
-      error.className = "gallery-error";
-      error.textContent = message;
-
-      galleryGrid.appendChild(error);
-    }
-
-    function renderGallery(photos) {
-      galleryGrid.replaceChildren();
-      galleryPhotos = [];
-
-      photos.forEach(photo => {
-        const figure = document.createElement("figure");
-        figure.className = "gallery-item";
-
-        const img = document.createElement("img");
-        img.src = createPhotoPath(photo.name);
-        img.alt = "Fotografia de rua: " + photo.caption;
-        img.loading = "lazy";
-        img.decoding = "async";
-
-        const caption = document.createElement("figcaption");
-        caption.textContent = photo.caption || "Fotografia de rua";
-
-        img.addEventListener("error", () => {
-          const index = galleryPhotos.findIndex(
-            item => item.name === photo.name
-          );
-
-          if (index !== -1) {
-            galleryPhotos.splice(index, 1);
-          }
-
-          figure.remove();
-
-          if (!galleryPhotos.length) {
-            showGalleryError(
-              "Não foi possível carregar as fotografias. Verifique os arquivos da pasta fotos."
-            );
-          }
-        });
-
-        figure.addEventListener("click", () => {
-          const index = galleryPhotos.findIndex(
-            item => item.name === photo.name
-          );
-
-          if (index !== -1) {
-            openLightbox(index);
-          }
-        });
-
-        figure.append(img, caption);
-        galleryGrid.appendChild(figure);
-
-        galleryPhotos.push(photo);
-      });
-
-      if (!photos.length) {
+      if (galleryPhotos.length === 0) {
         showGalleryError(
-          "Nenhuma fotografia foi encontrada no arquivo galeria.json."
+          "Não foi possível carregar as fotografias. Confira os nomes dos arquivos na pasta fotos."
         );
-      }
-    }
-
-    async function loadPublicGallery() {
-      try {
-        const galleryUrl = new URL(
-          "./galeria.json",
-          window.location.href
-        );
-
-        galleryUrl.searchParams.set(
-          "atualizacao",
-          Date.now().toString()
-        );
-
-        const response = await fetch(galleryUrl.toString(), {
-          cache: "no-store"
-        });
-
-        if (!response.ok) {
-          throw new Error("Erro HTTP " + response.status);
-        }
-
-        const data = await response.json();
-
-        const photoList = Array.isArray(data)
-          ? data
-          : data.photos || data.fotos || [];
-
-        const photos = normalizePhotos(photoList);
-
-        if (!photos.length) {
-          throw new Error(
-            "O arquivo não contém uma lista de fotografias válida."
-          );
-        }
-
-        renderGallery(photos);
-
-      } catch (error) {
-        console.error("Erro ao carregar galeria.json:", error);
-
-        const fallback = normalizePhotos(fallbackPhotos);
-
-        renderGallery(fallback);
-      }
-    }
-
-    loadPublicGallery();
-
-    /* LIGHTBOX */
-
-    const lightbox = document.getElementById("lightbox");
-    const lightboxImage = document.getElementById("lightboxImage");
-    const lightboxCaption = document.getElementById("lightboxCaption");
-
-    const closeButton = document.getElementById("closeLightbox");
-    const prevButton = document.getElementById("prevPhoto");
-    const nextButton = document.getElementById("nextPhoto");
-
-    let currentPhotoIndex = 0;
-    let touchStartX = 0;
-    let touchEndX = 0;
-
-    function showPhoto(index) {
-      if (!galleryPhotos.length) return;
-
-      currentPhotoIndex =
-        (index + galleryPhotos.length) % galleryPhotos.length;
-
-      const photo = galleryPhotos[currentPhotoIndex];
-
-      lightboxImage.src = createPhotoPath(photo.name);
-      lightboxImage.alt = photo.caption || "Fotografia de rua";
-
-      lightboxCaption.textContent =
-        (currentPhotoIndex + 1) +
-        " / " +
-        galleryPhotos.length +
-        " — " +
-        (photo.caption || "Fotografia de rua");
-    }
-
-    function openLightbox(index) {
-      showPhoto(index);
-      lightbox.classList.add("open");
-      document.body.style.overflow = "hidden";
-      closeButton.focus();
-    }
-
-    function closeLightbox() {
-      lightbox.classList.remove("open");
-      document.body.style.overflow = "";
-      lightboxImage.src = "";
-    }
-
-    function nextPhoto() {
-      showPhoto(currentPhotoIndex + 1);
-    }
-
-    function previousPhoto() {
-      showPhoto(currentPhotoIndex - 1);
-    }
-
-    closeButton.addEventListener("click", closeLightbox);
-    nextButton.addEventListener("click", nextPhoto);
-    prevButton.addEventListener("click", previousPhoto);
-
-    /* FECHAR AO CLICAR FORA DA FOTO */
-
-    lightbox.addEventListener("click", event => {
-      if (event.target === lightbox) {
-        closeLightbox();
       }
     });
 
-    /* TECLADO */
+    figure.addEventListener("click", () => {
+      const index = galleryPhotos.findIndex(
+        item => item.name === photo.name
+      );
 
-    document.addEventListener("keydown", event => {
-      if (!lightbox.classList.contains("open")) return;
+      if (index !== -1) openLightbox(index);
+    });
 
-      if (event.key === "Escape") {
-        closeLightbox();
-      }
+    figure.append(img, caption);
+    galleryGrid.appendChild(figure);
 
-      if (event.
+    galleryPhotos.push(photo);
+  });
+}
+
+renderGallery();
+
+/* LIGHTBOX */
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+const lightboxCaption = document.getElementById("lightboxCaption");
+
+const closeButton = document.getElementById("closeLightbox");
+const prevButton = document.getElementById("prevPhoto");
+const nextButton = document.getElementById("nextPhoto");
+
+let currentPhotoIndex = 0;
+let touchStartX = 0;
+
+function showPhoto(index) {
+  if (!galleryPhotos.length) return;
+
+  currentPhotoIndex =
+    (index + galleryPhotos.length) % galleryPhotos.length;
+
+  const photo = galleryPhotos[currentPhotoIndex];
+
+  lightboxImage.src = createPhotoPath(photo.name);
+  lightboxImage.alt = photo.caption;
+
+  lightboxCaption.textContent =
+    (currentPhotoIndex + 1) +
+    " / " +
+    galleryPhotos.length +
+    " — " +
+    photo.caption;
+}
+
+function openLightbox(index) {
+  showPhoto(index);
+  lightbox.classList.add("open");
+  document.body.style.overflow = "hidden";
+  closeButton.focus();
+}
+
+function closeLightbox() {
+  lightbox.classList.remove("open");
+  document.body.style.overflow = "";
+  lightboxImage.src = "";
+}
+
+function nextPhoto() {
+  showPhoto(currentPhotoIndex + 1);
+}
+
+function previousPhoto() {
+  showPhoto(currentPhotoIndex - 1);
+}
+
+closeButton.addEventListener("click", closeLightbox);
+nextButton.addEventListener("click", nextPhoto);
+prevButton.addEventListener("click", previousPhoto);
+
+/* FECHAR AO CLICAR FORA DA FOTO */
+
+lightbox.addEventListener("click", event => {
+  if (event.target === lightbox) {
+    closeLightbox();
+  }
+});
+
+/* TECLADO */
+
+document.addEventListener("keydown", event => {
+  if (!lightbox.classList.contains("open")) return;
+
+  if (event.key === "Escape") closeLightbox();
+  if (event.key === "ArrowRight") nextPhoto();
+  if (event.key === "ArrowLeft") previousPhoto();
+});
+
+/* DESLIZAR PARA TROCAR FOTOGRAFIA NO CELULAR */
+
+lightbox.addEventListener("touchstart", event => {
+  touchStartX = event.changedTouches[0].screenX;
+}, {passive:true});
+
+lightbox.addEventListener("touchend", event => {
+  const touchEndX = event.changedTouches[0].screenX;
+  const difference = touchStartX - touchEndX;
+
+  if (Math.abs(difference) < 50) return;
+
+  if (difference > 0) nextPhoto();
+  else previousPhoto();
+}, {passive:true});
+
+</script>
+
+</body>
+</html>
